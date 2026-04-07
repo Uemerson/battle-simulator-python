@@ -10,26 +10,60 @@ from fight_engine.status import get_fight_status
 
 if __name__ == "__main__":
     player = Fighter(
-        name="Hero", attack=10, defense_physical=20, defense_magic=20, hp=100
+        name="player",
+        physical_attack=20,
+        magical_attack=0,
+        physical_defense=20,
+        magical_defense=20,
+        health_points=200,
+        type_damage="physical",
+        luck=20,
     )
 
     rounds = [
         RoundConfig(
             round_number=1,
-            monster_type="Goblin",
-            monster_hp=100,
-            monster_attack=8,
-            monster_def_physical=10,
-            monster_def_magic=5,
+            fighter=Fighter(
+                name="Goblin",
+                physical_attack=10,
+                magical_attack=0,
+                physical_defense=10,
+                magical_defense=10,
+                health_points=100,
+                type_damage="physical",
+                luck=0,
+                drop_experience=100,
+            ),
             wait_after_finish=10,
         ),
         RoundConfig(
             round_number=2,
-            monster_type="Orc",
-            monster_hp=150,
-            monster_attack=12,
-            monster_def_physical=15,
-            monster_def_magic=10,
+            fighter=Fighter(
+                name="Orc",
+                physical_attack=0,
+                magical_attack=15,
+                physical_defense=0,
+                magical_defense=10,
+                health_points=150,
+                type_damage="magical",
+                luck=25,
+                drop_experience=100,
+            ),
+            wait_after_finish=10,
+        ),
+        RoundConfig(
+            round_number=3,
+            fighter=Fighter(
+                name="Human Bandit",
+                physical_attack=15,
+                magical_attack=0,
+                physical_defense=20,
+                magical_defense=20,
+                health_points=150,
+                type_damage="physical",
+                luck=30,
+                drop_experience=150,
+            ),
             wait_after_finish=10,
         ),
     ]
